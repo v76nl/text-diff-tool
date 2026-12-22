@@ -206,6 +206,85 @@
             </div>
         </div>
 
+        <!-- 変更箇所の承認・却下メニュー -->
+        <div
+            id="changeMenu"
+            class="change-menu"
+            role="group"
+            aria-label="変更の操作"
+            hidden
+        >
+            <button
+                id="acceptBtn"
+                type="button"
+                class="change-menu-btn"
+                title="承認"
+                aria-label="承認"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="icon"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M5 13l4 4L19 7"
+                    />
+                </svg>
+            </button>
+            <button
+                id="rejectBtn"
+                type="button"
+                class="change-menu-btn"
+                title="却下"
+                aria-label="却下"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="icon"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M6 18L18 6M6 6l12 12"
+                    />
+                </svg>
+            </button>
+            <button
+                id="undoBtn"
+                type="button"
+                class="change-menu-btn"
+                title="判断を取り消す"
+                aria-label="判断を取り消す"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="icon"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M3 10h10a5 5 0 015 5v0a5 5 0 01-5 5H8M3 10l5-5M3 10l5 5"
+                    />
+                </svg>
+            </button>
+        </div>
+
         <!-- メッセージボックス(トースト) -->
         <div
             id="toast"
