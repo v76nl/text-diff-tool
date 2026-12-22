@@ -14,6 +14,8 @@ const clearModifiedBtn = document.getElementById('clearModifiedBtn') as HTMLButt
 const sampleBtn = document.getElementById('sampleBtn') as HTMLButtonElement;
 const copyBtn = document.getElementById('copyBtn') as HTMLButtonElement;
 const toast = document.getElementById('toast') as HTMLDivElement;
+const strikeToggle = document.getElementById('strikeToggle') as HTMLInputElement;
+
 // 最新の差分結果を保持する変数（コピー機能で使用）
 let lastDiffResults: { value: string; added?: boolean; removed?: boolean }[] = [];
 
@@ -100,6 +102,20 @@ function updateDiff(): void {
     diffOutput.innerHTML = '';
     diffOutput.appendChild(fragment);
 }
+
+// 取り消し線の表示設定
+const STRIKE_KEY = 'text-diff-tool:strikethrough';
+
+function applyStrikethrough(): void {
+    diffOutput.classList.toggle('no-strike', !strikeToggle.checked);
+}
+
+strikeToggle.checked = localStorage.getItem(STRIKE_KEY) !== 'off';
+applyStrikethrough();
+strikeToggle.addEventListener('change', () => {
+    localStorage.setItem(STRIKE_KEY, strikeToggle.checked ? 'on' : 'off');
+    applyStrikethrough();
+});
 
 // イベントリスナーの設定
 if (originalText && modifiedText && diffMode) {
