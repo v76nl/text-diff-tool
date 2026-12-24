@@ -350,7 +350,8 @@ body {
 .legend {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
   font-size: 0.875rem;
   font-weight: 600;
 }
@@ -381,6 +382,22 @@ body {
 
 .legend-label {
   color: var(--text-muted);
+}
+
+.strike-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.strike-toggle input {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--primary-color);
+  cursor: pointer;
 }
 
 .diff-output,
@@ -523,4 +540,77 @@ body {
 
 .diff-normal {
   color: var(--text-main);
+}
+
+
+.no-strike .diff-removed {
+  text-decoration: none;
+}
+
+/* Accept / Reject */
+.diff-change {
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.diff-change:hover,
+.diff-change.is-active {
+  box-shadow: 0 0 0 2px var(--text-light);
+}
+
+.diff-change:focus {
+  outline: none;
+}
+
+.diff-change:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 1px;
+}
+
+.diff-kept {
+  border-bottom: 1px dotted var(--text-muted);
+}
+
+.diff-marker {
+  display: inline-block;
+  width: 6px;
+  height: 1em;
+  margin: 0 2px;
+  vertical-align: text-bottom;
+  background-color: var(--text-light);
+}
+
+.change-menu {
+  position: absolute;
+  z-index: 50;
+  display: flex;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.change-menu[hidden],
+.change-menu-btn[hidden] {
+  display: none;
+}
+
+.change-menu-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: none;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.change-menu-btn:hover {
+  background-color: var(--bg-input);
+}
+
+.change-menu-btn:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -2px;
 }
